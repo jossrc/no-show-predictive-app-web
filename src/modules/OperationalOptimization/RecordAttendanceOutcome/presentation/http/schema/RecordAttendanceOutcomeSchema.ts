@@ -28,9 +28,9 @@ const responseBody = {
 
 export const RecordAttendanceOutcomeSchema = {
   tags: ['Operational optimization'],
-  summary: 'HU-07 · Registrar el resultado real de la cita',
+  summary: 'Registrar el resultado real de la cita',
   description:
-    'Registra explícitamente si el cliente ASISTIÓ (ATTENDED) o NO ASISTIÓ (NO_SHOW) a una cita FINALIZADA (appointment_finished_rule_v1: reserva no cancelada, inicio vencido y la fuente la clasifica PAST o su fin programado en FLOWww ya pasó) y lo asocia al run de predicción indicado de ESA reserva. Guarda una comparación por modelo del run (binary_outcome_threshold_v1: p >= 0.5 ⇒ inasistencia predicha; umbral técnico provisional, no validado). No recalcula ni modifica predicciones, no llama a Python y no escribe en FLOWww. 201 crea; 200 reintento idéntico; 409 si ya existe otro valor (no se sobrescribe). Cuerpo JSON estricto, máximo 1024 bytes.',
+    'Registra explícitamente si el cliente ASISTIÓ (ATTENDED) o NO ASISTIÓ (NO_SHOW) a una cita FINALIZADA (appointment_finished_rule_v1: reserva no cancelada, inicio vencido y la fuente la clasifica PAST o su fin programado en FLOWww ya pasó) y lo asocia al run de predicción indicado de ESA reserva. Guarda una comparación por modelo del run (binary_outcome_threshold_v1: p >= 0.5 ⇒ inasistencia predicha; umbral de referencia). No recalcula ni modifica predicciones, no llama a Python y no escribe en FLOWww. 201 crea; 200 reintento idéntico; 409 si ya existe otro valor (no se sobrescribe). Cuerpo JSON estricto, máximo 1024 bytes.',
   security: [{ InternalApiKey: [] }],
   params: ReservationIdParamsSchema,
   body: {

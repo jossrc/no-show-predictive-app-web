@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { afterEach, describe, it } from 'node:test';
 import { SourceDataUnavailableException } from '../../../src/infrastructure/database/errors/SourceDataUnavailableException.js';
+import { RISK_POLICY_UNAVAILABLE_MESSAGE } from '../../../src/shared/predictive/PredictiveStatusMessages.js';
 import { AUTH_HEADERS, buildTestApp, type TestAppContext } from '../../helpers/BuildTestApp.js';
 import { FakeRiskPolicy } from '../../helpers/FakeRiskPolicy.js';
 import { makeReservation } from '../../helpers/MakeSyntheticReservation.js';
@@ -107,7 +108,8 @@ describe('GET /api/v1/reservations (HU-01/HU-03)', () => {
       const response = await list(`from=2026-11-01&to=2026-11-30&${query}`);
       assert.equal(response.statusCode, 409);
       assert.equal(response.json().error.code, 'RISK_POLICY_UNAVAILABLE');
-      assert.equal(response.json().error.message, 'Niveles de riesgo pendientes de validación');
+      assert.equal(response.json().error.message, RISK_POLICY_UNAVAILABLE_MESSAGE);
+      assert.equal(response.json().error.details.riskPolicyStatus, 'pending_validation');
     }
   });
 

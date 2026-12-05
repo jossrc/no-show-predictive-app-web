@@ -13,7 +13,7 @@ export const ListReservationRisksSchema = {
   tags: ['Reservations'],
   summary: 'Listar reservas y scores exploratorios',
   description:
-    'Consulta reservas por fechas del calendario America/Lima (fuente PostgreSQL de solo lectura) con los scores del almacén predictivo PostgreSQL de la app (ml.app_*), paginación keyset y cursor opaco. Ordenar por probabilityNoShow es un orden por score exploratorio, no una política operativa aprobada. Los modelos son independientes, sin ensemble ni ganador automático. Riesgo OPERATIVO: filtrar u ordenar por riskLevel devuelve 409 RISK_POLICY_UNAVAILABLE mientras no exista una política aprobada. Banda EXPERIMENTAL (research_risk_v1_1 de Python v2): experimentalRiskLevel=LOW|MEDIUM|HIGH filtra y sort=experimentalRisk ordena según el modelo elegido (modelKey) y la política vigente indicada en experimentalRiskPolicy; nunca se combinan RF y XGB. Las bandas son terciles relativos del score, no probabilidades ni autorización de acciones (operationalUseAllowed=false). Sprint 02 (aditivo): cada fila incluye overbooking, attendanceOutcome y spaceRecoveryOutcome (registros de gestión propios, leídos por lote sin N+1).',
+    'Consulta reservas por fechas del calendario America/Lima (fuente PostgreSQL de solo lectura) con los scores del almacén predictivo PostgreSQL de la app (ml.app_*), paginación keyset y cursor opaco. Ordenar por probabilityNoShow es un orden por score, no una clasificación operativa. Los modelos son independientes, sin ensemble ni ganador automático. Riesgo OPERATIVO: filtrar u ordenar por riskLevel devuelve 409 RISK_POLICY_UNAVAILABLE mientras riskPolicyStatus no sea approved. Banda relativa (política research_risk_v1_1 de Python v2): experimentalRiskLevel=LOW|MEDIUM|HIGH filtra y sort=experimentalRisk ordena según el modelo elegido (modelKey) y la política vigente indicada en experimentalRiskPolicy; nunca se combinan RF y XGB. Las bandas son terciles relativos del score, no probabilidades ni autorización de acciones (operationalUseAllowed=false). Cada fila incluye además overbooking, attendanceOutcome y spaceRecoveryOutcome (registros de gestión propios, leídos por lote sin N+1).',
   security: [{ InternalApiKey: [] }],
   querystring: {
     type: 'object',
@@ -50,7 +50,7 @@ export const ListReservationRisksSchema = {
         enum: ['appointmentAt', 'probabilityNoShow', 'riskLevel', 'experimentalRisk'],
         default: 'appointmentAt',
         description:
-          'appointmentAt ordena por fecha de cita; probabilityNoShow por score exploratorio del modelo elegido (NULLS LAST), sin priorización operativa aprobada; experimentalRisk por banda experimental del modelo elegido bajo la política vigente (dentro de una política equivale al orden por score; las reservas sin banda de esa política van al final). riskLevel (operativo) está bloqueado con RISK_POLICY_UNAVAILABLE.',
+          'appointmentAt ordena por fecha de cita; probabilityNoShow por score del modelo elegido (NULLS LAST), sin clasificación operativa; experimentalRisk por banda relativa del modelo elegido bajo la política vigente (dentro de una política equivale al orden por score; las reservas sin banda de esa política van al final). riskLevel (operativo) está bloqueado con RISK_POLICY_UNAVAILABLE.',
       },
       direction: {
         type: 'string',
@@ -68,13 +68,13 @@ export const ListReservationRisksSchema = {
         type: 'string',
         enum: [...RISK_LEVELS],
         description:
-          'Riesgo OPERATIVO, temporalmente bloqueado: LOW, MEDIUM y HIGH no tienen política científicamente aprobada. Devuelve 409 RISK_POLICY_UNAVAILABLE. Para la banda experimental use experimentalRiskLevel.',
+          'Riesgo OPERATIVO, bloqueado mientras riskPolicyStatus no sea approved: devuelve 409 RISK_POLICY_UNAVAILABLE. Para la banda relativa use experimentalRiskLevel.',
       },
       experimentalRiskLevel: {
         type: 'string',
         enum: [...EXPERIMENTAL_RISK_LEVELS],
         description:
-          'Filtro por banda EXPERIMENTAL (Bajo/Medio/Alto exploratorio) del modelo elegido (modelKey) según su último score bajo la política vigente. Sin scores clasificados devuelve lista vacía con experimentalRiskPolicy=null (no 409).',
+          'Filtro por banda relativa (Bajo/Medio/Alto) del modelo elegido (modelKey) según su último score bajo la política vigente. Sin scores clasificados devuelve lista vacía con experimentalRiskPolicy=null (no 409).',
       },
       limit: {
         type: 'integer',
@@ -148,13 +148,13 @@ export const ListReservationRisksSchema = {
         operationalClassificationUnavailable: { type: 'boolean' },
         experimentalClassificationUnavailable: {
           type: 'boolean',
-          description: 'No hay scores v2 con banda experimental del modelo elegido en el almacén.',
+          description: 'No hay scores v2 con banda relativa del modelo elegido en el almacén.',
         },
         experimentalRiskPolicy: {
           type: ['object', 'null'],
           additionalProperties: false,
           description:
-            'Política research usada para filtrar/ordenar por banda experimental (la del score v2 más reciente del modelo elegido). Va firmada en el cursor.',
+            'Política de bandas usada para filtrar/ordenar por banda relativa (la del score v2 más reciente del modelo elegido). Va firmada en el cursor.',
           required: [
             'modelKey',
             'policyId',

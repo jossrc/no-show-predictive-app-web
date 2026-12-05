@@ -1,11 +1,11 @@
+import {
+  RELATIVE_BAND_NOTICE,
+  RISK_ASSESSMENT_MESSAGES,
+} from '../../../../shared/predictive/PredictiveStatusMessages.js';
 import type { RiskAssessment } from '../calculation/AssembleRiskAssessment.js';
 import type { ExperimentalRisk } from '../models/ExperimentalRisk.js';
 import type { NotScorableReason } from '../models/NotScorableReason.js';
 import type { RiskLevel, RiskPolicyStatus } from '../policy/RiskLevelPolicy.js';
-
-/** Aviso visible obligatorio junto a cualquier banda experimental. */
-export const EXPERIMENTAL_RISK_NOTICE =
-  'Banda EXPERIMENTAL (Bajo/Medio/Alto exploratorio): terciles relativos del score crudo según la política research_risk_v1_1 de Python. No es probabilidad de inasistencia, riesgo clínico ni operativo; no autoriza acciones automáticas (operationalUseAllowed=false).';
 
 export interface ExperimentalRiskBody {
   level: ExperimentalRisk['level'];
@@ -87,16 +87,10 @@ export interface RiskAssessmentBody {
 }
 
 const MESSAGES: Readonly<Record<RiskAssessment['status'], string>> = {
-  AVAILABLE_EXPLORATORY:
-    'Estimación experimental no calibrada (EXPLORATORY_NOT_VALIDATED). Niveles de riesgo operativos pendientes de validación; no usar para decisiones operativas.',
-  NOT_SCORED:
-    'Existe evidencia válida de la reserva pero aún no se solicitó la predicción (acción explícita POST .../predictions).',
-  NOT_SCORABLE:
-    'No es posible estimar sin evidencia temporal de la creación de la reserva; no se genera un score sustituto.',
+  AVAILABLE_EXPLORATORY: RISK_ASSESSMENT_MESSAGES.AVAILABLE,
+  NOT_SCORED: RISK_ASSESSMENT_MESSAGES.NOT_SCORED,
+  NOT_SCORABLE: RISK_ASSESSMENT_MESSAGES.NOT_SCORABLE,
 };
-
-const EXPERIMENTAL_MESSAGE =
-  'Estimación experimental no calibrada (EXPLORATORY_NOT_VALIDATED) con banda relativa exploratoria por modelo (RESEARCH_PROVISIONAL). Riesgo operativo pendiente de validación; no usar para decisiones operativas.';
 
 export function toExperimentalRiskBody(risk: ExperimentalRisk): ExperimentalRiskBody {
   return {
@@ -181,12 +175,12 @@ export function toRiskAssessmentBody(assessment: RiskAssessment): RiskAssessment
     operationalClassificationUnavailable: !operational,
     experimentalClassificationUnavailable: !experimental,
     classificationBasis: experimental ? 'RESEARCH_PROVISIONAL' : null,
-    experimentalRiskNotice: experimental ? EXPERIMENTAL_RISK_NOTICE : null,
+    experimentalRiskNotice: experimental ? RELATIVE_BAND_NOTICE : null,
     validationStatus: 'EXPLORATORY_NOT_VALIDATED',
     operationalUseAllowed: false,
     message:
       assessment.status === 'AVAILABLE_EXPLORATORY' && experimental
-        ? EXPERIMENTAL_MESSAGE
+        ? RISK_ASSESSMENT_MESSAGES.AVAILABLE_WITH_BANDS
         : MESSAGES[assessment.status],
   };
 }

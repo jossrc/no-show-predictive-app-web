@@ -14,7 +14,7 @@ export const GetReservationSchema = {
   tags: ['Reservations'],
   summary: 'Consultar una reserva',
   description:
-    'Devuelve el detalle factual de una reserva accesible, sus scores persistidos y hasUsableSnapshot. No ejecuta inferencias. Sprint 02 (aditivo): overbooking (HU-06), attendanceOutcome (HU-07) y spaceRecoveryOutcome (HU-08) resumen los registros de gestión propios; no modifican reservationStatus ni FLOWww. Las probabilidades son exploratorias; riskLevel (operativo) permanece null mientras riskPolicyStatus=pending_validation; cada score incluye experimentalRisk (banda exploratoria research v2) o null si se obtuvo sin política research. Una reserva real sin evidencia histórica temporalmente verificable continúa NOT_SCORABLE.',
+    'Devuelve el detalle factual de una reserva accesible, sus scores persistidos y hasUsableSnapshot. No ejecuta inferencias. overbooking, attendanceOutcome y spaceRecoveryOutcome resumen los registros de gestión propios; no modifican reservationStatus ni FLOWww. riskLevel (operativo) permanece null mientras riskPolicyStatus no sea approved; cada score incluye experimentalRisk (banda relativa v2) o null si se obtuvo sin política de bandas. Una reserva real sin evidencia histórica temporalmente verificable continúa NOT_SCORABLE.',
   security: [{ InternalApiKey: [] }],
   params: ReservationIdParamsSchema,
   response: {

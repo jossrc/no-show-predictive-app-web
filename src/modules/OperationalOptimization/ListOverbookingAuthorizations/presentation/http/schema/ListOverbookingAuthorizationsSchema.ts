@@ -9,9 +9,9 @@ import {
 
 export const ListOverbookingAuthorizationsSchema = {
   tags: ['Operational optimization'],
-  summary: 'HU-06 · Listar horarios habilitados para sobreasignación',
+  summary: 'Listar horarios habilitados para sobreasignación',
   description:
-    'Lista paginada (keyset, orden appointmentAt ASC, reservationId ASC) de las marcas HU-06 guardadas en el almacén de la app, filtradas por fecha de CITA en el calendario America/Lima (from/to inclusivos, máx. 92 días), sede y alcance del consumidor. Solo lectura: no consulta FLOWww ni Python.',
+    'Lista paginada (keyset, orden appointmentAt ASC, reservationId ASC) de las marcas de sobreasignación guardadas en el almacén de la app, filtradas por fecha de CITA en el calendario America/Lima (from/to inclusivos, máx. 92 días), sede y alcance del consumidor. Solo lectura: no consulta FLOWww ni Python.',
   security: [{ InternalApiKey: [] }],
   querystring: RecordListQuerySchema,
   response: {

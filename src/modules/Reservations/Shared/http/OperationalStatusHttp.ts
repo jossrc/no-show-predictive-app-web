@@ -72,7 +72,7 @@ export const OverbookingSummarySchema = {
   type: ['object', 'null'],
   additionalProperties: false,
   description:
-    'HU-06: marca de gestión propia (no cambia reservationStatus ni FLOWww). null solo si el almacén de la app no está disponible.',
+    'Habilitación para sobreasignación: marca de gestión propia (no cambia reservationStatus ni FLOWww). null solo si el almacén de la app no está disponible.',
   required: [
     'enabled',
     'status',
@@ -97,7 +97,7 @@ export const AttendanceSummarySchema = {
   type: ['object', 'null'],
   additionalProperties: false,
   description:
-    'HU-07: asistencia observada registrada explícitamente (recorded=false ⇒ attendanceStatus=null). null solo si el almacén no está disponible.',
+    'Asistencia observada registrada explícitamente (recorded=false ⇒ attendanceStatus=null). null solo si el almacén no está disponible.',
   required: ['recorded', 'attendanceStatus', 'recordedAt'],
   properties: {
     recorded: { type: 'boolean' },
@@ -110,7 +110,7 @@ export const SpaceRecoverySummarySchema = {
   type: ['object', 'null'],
   additionalProperties: false,
   description:
-    'HU-08: spaceRecovered=false significa «gestionado sin recuperar»; null significa «sin registro». El objeto es null solo si el almacén no está disponible.',
+    'Recuperación del espacio: spaceRecovered=false significa «gestionado sin recuperar»; null significa «sin registro». El objeto es null solo si el almacén no está disponible.',
   required: ['recorded', 'spaceRecovered', 'recordedAt'],
   properties: {
     recorded: { type: 'boolean' },

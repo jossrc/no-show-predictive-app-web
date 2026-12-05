@@ -4,7 +4,7 @@ import {
   type ScoreSummaryBody,
 } from '../../../Reservations/Shared/http/ReservationHttpMapper.js';
 import type { ReservationOrigin } from '../../../Reservations/Shared/models/Reservation.js';
-import { EXPERIMENTAL_RISK_NOTICE } from '../../../ReservationRisk/Shared/http/RiskAssessmentHttpMapper.js';
+import { RELATIVE_BAND_NOTICE } from '../../../../shared/predictive/PredictiveStatusMessages.js';
 import type { RetentionContact } from '../models/RetentionContact.js';
 import type { PriorityClient, ResolvedPriorityClientQuery } from '../query/PriorityClientQuery.js';
 import { RETENTION_ELIGIBILITY_RULE_VERSION } from '../rules/RetentionEligibility.js';
@@ -122,7 +122,7 @@ export function toQueryContextBody(query: ResolvedPriorityClientQuery): Retentio
           status: 'RESEARCH_PROVISIONAL',
           classificationBasis: 'RESEARCH_PROVISIONAL',
           operationalUseAllowed: false,
-          notice: EXPERIMENTAL_RISK_NOTICE,
+          notice: RELATIVE_BAND_NOTICE,
         }
       : null,
   };

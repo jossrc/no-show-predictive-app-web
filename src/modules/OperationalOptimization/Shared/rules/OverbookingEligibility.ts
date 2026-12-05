@@ -1,3 +1,4 @@
+import { RELATIVE_BAND_INELIGIBILITY_MESSAGES } from '../../../../shared/predictive/PredictiveStatusMessages.js';
 import type { MlModelKey } from '../../../../infrastructure/http/ml/MlFeatureContract.js';
 import type { Reservation } from '../../../Reservations/Shared/models/Reservation.js';
 import type {
@@ -19,9 +20,7 @@ export const OVERBOOKING_INELIGIBILITY_MESSAGES = {
   RESERVATION_NOT_SCHEDULED: 'La reserva no está programada (cancelada o pasada)',
   APPOINTMENT_NOT_FUTURE: 'La cita ya comenzó o pasó',
   NOT_SCORED: 'La reserva no tiene predicciones persistidas',
-  EXPERIMENTAL_BAND_UNAVAILABLE: 'La predicción no tiene banda experimental research v2',
-  PREDICTION_NOT_HIGH: 'La banda experimental de la predicción no es Alta',
-  RESEARCH_POLICY_NOT_CURRENT: 'La predicción usa una política research que ya no es la vigente',
+  ...RELATIVE_BAND_INELIGIBILITY_MESSAGES,
   PREDICTION_NOT_LATEST:
     'La predicción indicada no es la última del modelo para esta reserva; vuelva a consultar',
 } as const;

@@ -8,7 +8,7 @@ import {
 
 export const GetAttendanceOutcomeSchema = {
   tags: ['Operational optimization'],
-  summary: 'HU-07 · Consultar resultado real y comparación con la predicción',
+  summary: 'Consultar resultado real y comparación con la predicción',
   description:
     'Lectura pura. recorded=false ⇒ outcome=null y attendanceStatus=null (nunca un valor inferido). Si existe, devuelve la asistencia observada y las comparaciones GUARDADAS por modelo (no recalculadas). registration indica si el FE puede ofrecer el formulario (registrable) y por qué no (blocker: ALREADY_RECORDED, RESERVATION_CANCELLED, APPOINTMENT_NOT_STARTED, APPOINTMENT_IN_PROGRESS, APPOINTMENT_END_UNKNOWN, PREDICTION_REQUIRED).',
   security: [{ InternalApiKey: [] }],

@@ -1,7 +1,7 @@
 {
   "name": "no-show-predictive-app-web",
   "version": "1.0.0",
-  "description": "Backend Fastify del sistema web predictivo de inasistencias (TESIS 2026-2027) - Sprint 01/02",
+  "description": "Backend Fastify del sistema web predictivo de inasistencias",
   "main": "dist/index.js",
   "engines": {
     "node": ">=24.20.0"

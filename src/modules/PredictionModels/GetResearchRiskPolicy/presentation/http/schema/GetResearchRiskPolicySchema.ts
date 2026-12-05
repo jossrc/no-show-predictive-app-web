@@ -34,14 +34,14 @@ const policy = strictObject({
 
 export const GetResearchRiskPolicySchema = {
   tags: ['Prediction Models'],
-  summary: 'Consultar la política experimental de bandas',
+  summary: 'Consultar la política de bandas relativas',
   description:
-    'Estado de la política research v2 (research_risk_v1_1) publicada por Python: una política por modelo (RF y XGB, nunca combinadas), límites, regla de frontera, hashes y advertencias. available=true significa «política experimental disponible», NO «política comercial aprobada»: approvedRiskPolicyStatus sigue pending_validation, approvedBy=null y operationalUseAllowed=false. Las bandas son terciles relativos del score crudo, no probabilidades de inasistencia. reason: disabled, models_unavailable, missing_policy, hash_mismatch, invalid_policy, model_identity_mismatch, insufficient_support (Python), disabled_by_node_configuration o not_allowlisted (Node).',
+    'Estado de la política de bandas v2 (research_risk_v1_1) publicada por Python: una política por modelo (RF y XGB, nunca combinadas), límites, regla de frontera, hashes y advertencias. available=true significa «política de bandas disponible», no «política de riesgo aprobada»: el estado de aprobación se informa en approvedRiskPolicyStatus y approvedBy, y operationalUseAllowed=false. Las bandas son terciles relativos del score crudo, no probabilidades de inasistencia. reason: disabled, models_unavailable, missing_policy, hash_mismatch, invalid_policy, model_identity_mismatch, insufficient_support (Python), disabled_by_node_configuration o not_allowlisted (Node).',
   security: [{ InternalApiKey: [] }],
   response: {
     200: {
       description:
-        'Política experimental disponible o UNAVAILABLE con su razón (nunca LOW por defecto).',
+        'Política de bandas disponible o UNAVAILABLE con su razón (nunca LOW por defecto).',
       ...strictObject({
         data: strictObject({
           nodeResearchRiskEnabled: { type: 'boolean' },

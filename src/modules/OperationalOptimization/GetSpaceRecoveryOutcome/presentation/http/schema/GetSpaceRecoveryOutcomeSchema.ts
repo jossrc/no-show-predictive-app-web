@@ -8,14 +8,15 @@ import {
 
 export const GetSpaceRecoveryOutcomeSchema = {
   tags: ['Operational optimization'],
-  summary: 'HU-08 · Consultar resultado de recuperación del espacio',
+  summary: 'Consultar resultado de recuperación del espacio',
   description:
-    'Lectura pura. recorded=false ⇒ spaceRecovered=null (sin registro); recorded=true ⇒ spaceRecovered true/false (false = gestionado sin recuperar). preventiveAction expone el vínculo con la habilitación HU-06; registrable/blocker indican si el FE puede ofrecer Sí/No (PREVENTIVE_ACTION_REQUIRED, ALREADY_RECORDED).',
+    'Lectura pura. recorded=false ⇒ spaceRecovered=null (sin registro); recorded=true ⇒ spaceRecovered true/false (false = gestionado sin recuperar). preventiveAction expone el vínculo con la habilitación para sobreasignación; registrable/blocker indican si el FE puede ofrecer Sí/No (PREVENTIVE_ACTION_REQUIRED, ALREADY_RECORDED).',
   security: [{ InternalApiKey: [] }],
   params: ReservationIdParamsSchema,
   response: {
     200: {
-      description: 'Resultado de recuperación (o su ausencia explícita) y gestión HU-06.',
+      description:
+        'Resultado de recuperación (o su ausencia explícita) y habilitación para sobreasignación.',
       type: 'object',
       additionalProperties: false,
       required: ['data', 'requestId'],

@@ -26,9 +26,9 @@ const responseBody = {
 
 export const RecordSpaceRecoveryOutcomeSchema = {
   tags: ['Operational optimization'],
-  summary: 'HU-08 · Registrar si el espacio fue recuperado',
+  summary: 'Registrar si el espacio fue recuperado',
   description:
-    'Registra explícitamente el resultado operativo (spaceRecovered: true = recuperado; false = gestionado sin recuperar) de un horario con habilitación HU-06 previa; se vincula a esa autorización (mismo horario y sede). Sin habilitación previa responde 409 PREVENTIVE_ACTION_REQUIRED sin escribir. No se infiere de la asistencia (HU-07 no es requisito) ni crea/modifica citas en FLOWww. Cuerpo JSON estricto: solo booleanos JSON (rechaza null, "true", 1). 201 crea; 200 reintento idéntico; 409 si ya existe otro valor.',
+    'Registra explícitamente el resultado operativo (spaceRecovered: true = recuperado; false = gestionado sin recuperar) de un horario con habilitación previa para sobreasignación; se vincula a esa autorización (mismo horario y sede). Sin habilitación previa responde 409 PREVENTIVE_ACTION_REQUIRED sin escribir. No se infiere de la asistencia (registrarla no es requisito) ni crea/modifica citas en FLOWww. Cuerpo JSON estricto: solo booleanos JSON (rechaza null, "true", 1). 201 crea; 200 reintento idéntico; 409 si ya existe otro valor.',
   security: [{ InternalApiKey: [] }],
   params: ReservationIdParamsSchema,
   body: {
@@ -49,7 +49,7 @@ export const RecordSpaceRecoveryOutcomeSchema = {
     409: {
       ...ErrorResponseSchema,
       description:
-        'PREVENTIVE_ACTION_REQUIRED (sin habilitación HU-06) o SPACE_RECOVERY_ALREADY_RECORDED_CONFLICT.',
+        'PREVENTIVE_ACTION_REQUIRED (sin habilitación para sobreasignación) o SPACE_RECOVERY_ALREADY_RECORDED_CONFLICT.',
     },
     413: { ...ErrorResponseSchema, description: 'PAYLOAD_TOO_LARGE: cuerpo mayor a 1024 bytes.' },
   },

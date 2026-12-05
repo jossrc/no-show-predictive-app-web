@@ -38,7 +38,7 @@ export const PriorityClientFilterProperties = {
     enum: ['appointmentAt', 'probabilityNoShow'],
     default: 'appointmentAt',
     description:
-      'appointmentAt = cronológico; probabilityNoShow = score exploratorio del modelo elegido (no es priorización operativa aprobada).',
+      'appointmentAt = cronológico; probabilityNoShow = score del modelo elegido (no es una clasificación operativa).',
   },
   direction: { type: 'string', enum: ['asc', 'desc'], default: 'asc' },
 } as const;
@@ -68,7 +68,7 @@ export const PriorityClientItemSchema = {
     prediction: {
       ...ScoreSummarySchema,
       description:
-        'Estimación seleccionada (último score del modelo elegido) con su trazabilidad: versión, hash, run y banda experimental HIGH de la política vigente. riskLevel operativo permanece null.',
+        'Estimación seleccionada (último score del modelo elegido) con su trazabilidad: versión, hash, run y banda relativa HIGH de la política vigente. riskLevel operativo permanece null.',
     },
     retention: {
       type: 'object',
@@ -130,7 +130,7 @@ export const RetentionQueryContextProperties = {
   experimentalClassificationUnavailable: {
     type: 'boolean',
     description:
-      'true si el modelo no tiene política research vigente en el almacén: el listado se devuelve vacío (sin clasificar con umbrales propios).',
+      'true si el modelo no tiene política de bandas vigente en el almacén: el listado se devuelve vacío (sin clasificar con umbrales propios).',
   },
   experimentalRiskPolicy: {
     type: ['object', 'null'],

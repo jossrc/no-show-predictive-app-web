@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { afterEach, describe, it } from 'node:test';
 import type { LightMyRequestResponse } from 'fastify';
 import { PersistenceUnavailableException } from '../../../src/infrastructure/database/errors/PersistenceUnavailableException.js';
+import { OUTCOME_COMPARISON_NOTICE } from '../../../src/shared/predictive/PredictiveStatusMessages.js';
 import { AUTH_HEADERS, buildTestApp, type TestAppContext } from '../../helpers/BuildTestApp.js';
 import { FakeBookingEvidenceSource } from '../../helpers/FakeBookingEvidenceSource.js';
 import {
@@ -225,7 +226,8 @@ describe('Sprint 02 E2E: HU-06 → HU-07 → HU-08 sobre la API real (dobles en 
         ['xgboost_full_v1', 0.9159286618232727, true, true, 0.5],
       ],
     );
-    assert.match(outcome.comparisonNotice, /no validado/);
+    assert.equal(outcome.comparisonNotice, OUTCOME_COMPARISON_NOTICE);
+    assert.doesNotMatch(outcome.comparisonNotice, /provisional|no validado|experimental/i);
     assert.equal(ctx.ml.calls.length, mlCalls, 'HU-07 no recalcula con Python');
     const same = await recordAttendance({ attendanceStatus: 'NO_SHOW', predictionRunId: runs.rf });
     assert.deepEqual([same.statusCode, same.json().data.replayed], [200, true]);

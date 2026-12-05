@@ -208,9 +208,9 @@ llegan como JSON (no como CSV).
 
 Columnas: ID cliente · ID reserva · Fecha y hora de cita (America/Lima) · Fecha y hora de cita (UTC)
 · ID sede · Modelo predictivo · Versión del modelo · Probabilidad estimada de inasistencia ·
-Porcentaje estimado de inasistencia · Banda relativa de riesgo (experimental) · Estado de gestión de
-retención · Fecha y hora de contacto (America/Lima) · ID de ejecución de predicción · Fecha de
-estimación (UTC) · Política experimental · Origen de la reserva.
+Porcentaje estimado de inasistencia · Banda relativa de riesgo (Bajo/Medio/Alto) · Estado de gestión
+de retención · Fecha y hora de contacto (America/Lima) · ID de ejecución de predicción · Fecha de
+estimación (UTC) · Política de bandas · Origen de la reserva.
 
 ## 4. Registrar una acción de retención
 

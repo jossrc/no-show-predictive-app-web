@@ -1,4 +1,5 @@
 import { InfrastructureException } from '../../../../shared/errors/infrastructure/InfrastructureException.js';
+import { BAND_POLICY_UNAVAILABLE_MESSAGE } from '../../../../shared/predictive/PredictiveStatusMessages.js';
 
 export type ResearchPolicyUnavailableReason =
   | 'disabled'
@@ -28,7 +29,7 @@ export class MlResearchPolicyUnavailableException extends InfrastructureExceptio
     httpStatus?: number;
   }) {
     super({
-      message: 'La política de bandas experimentales no está disponible',
+      message: BAND_POLICY_UNAVAILABLE_MESSAGE,
       code: MlResearchPolicyUnavailableException.CODE,
       metadata: {
         operation: props.operation,

@@ -1,3 +1,5 @@
+import { OUTCOME_COMPARISON_NOTICE } from '../../../../shared/predictive/PredictiveStatusMessages.js';
+
 /**
  * Regla `binary_outcome_threshold_v1` (HU-07), EXPLÍCITAMENTE PROVISIONAL: para contrastar un
  * score continuo con un resultado binario observado, `predictedNoShow = probabilityNoShow >= 0.5`
@@ -8,8 +10,7 @@
 export const BINARY_OUTCOME_RULE_VERSION = 'binary_outcome_threshold_v1';
 export const BINARY_OUTCOME_THRESHOLD = 0.5;
 
-export const BINARY_OUTCOME_NOTICE =
-  'Comparación descriptiva por algoritmo (binary_outcome_threshold_v1: probabilityNoShow >= 0.5 ⇒ inasistencia predicha). Umbral técnico provisional, no validado; no es evaluación científica final del modelo.';
+export const BINARY_OUTCOME_NOTICE = OUTCOME_COMPARISON_NOTICE;
 
 export interface BinaryOutcomeComparison {
   readonly comparisonRuleVersion: typeof BINARY_OUTCOME_RULE_VERSION;

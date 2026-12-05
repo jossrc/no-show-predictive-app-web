@@ -17,13 +17,12 @@ export const CheckMlServiceSchema = {
   tags: ['Health'],
   summary: 'Consultar disponibilidad del servicio ML',
   description:
-    'Comprobación pública de disponibilidad del microservicio interno. No ejecuta inferencias ni solicita la credencial de Python. Un servicio disponible continúa siendo exploratorio: servingStatus=EXPLORATORY_NOT_VALIDATED y operationalUseAllowed=false.',
+    'Comprobación pública de disponibilidad del microservicio interno. No ejecuta inferencias ni solicita la credencial de Python. El estado de validación se informa en servingStatus (EXPLORATORY_NOT_VALIDATED) y operationalUseAllowed=false.',
   security: [],
   response: {
     200: {
       ...body,
-      description:
-        'Servicio ML disponible para uso exploratorio o deshabilitado (status=disabled).',
+      description: 'Servicio ML disponible o deshabilitado (status=disabled).',
     },
     503: {
       ...body,

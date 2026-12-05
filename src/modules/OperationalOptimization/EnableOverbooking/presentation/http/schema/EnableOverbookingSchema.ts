@@ -30,9 +30,9 @@ const responseBody = {
 
 export const EnableOverbookingSchema = {
   tags: ['Operational optimization'],
-  summary: 'HU-06 · Habilitar horario para sobreasignación',
+  summary: 'Habilitar horario para sobreasignación',
   description:
-    'Registra la marca «Habilitado para sobreasignación» de una reserva cuyo ÚLTIMO score del modelo elegido tiene banda experimental HIGH bajo la política research vigente (regla overbooking_eligibility_v1), con cita futura y reserva SCHEDULED. Es una autorización manual para análisis posterior del Call Center: NO crea citas, NO libera agenda, NO modifica la reserva en FLOWww ni llama a Python. El cliente solo envía modelKey y predictionRunId (de GET …/overbooking-authorization → eligibility.candidates); riesgo, sede, fechas y autoría se calculan en el servidor. 201 crea; 200 reintento idéntico (replayed=true); 409 si no es elegible, la predicción no es la última del modelo, no pertenece a la reserva o ya existe una marca con otra predicción. Cuerpo JSON estricto (sin coerción de tipos), máximo 1024 bytes.',
+    'Registra la marca «Habilitado para sobreasignación» de una reserva cuyo ÚLTIMO score del modelo elegido tiene banda relativa HIGH bajo la política de bandas vigente (regla overbooking_eligibility_v1), con cita futura y reserva SCHEDULED. Es una autorización manual para análisis posterior del Call Center: NO crea citas, NO libera agenda, NO modifica la reserva en FLOWww ni llama a Python. El cliente solo envía modelKey y predictionRunId (de GET …/overbooking-authorization → eligibility.candidates); riesgo, sede, fechas y autoría se calculan en el servidor. 201 crea; 200 reintento idéntico (replayed=true); 409 si no es elegible, la predicción no es la última del modelo, no pertenece a la reserva o ya existe una marca con otra predicción. Cuerpo JSON estricto (sin coerción de tipos), máximo 1024 bytes.',
   security: [{ InternalApiKey: [] }],
   params: ReservationIdParamsSchema,
   body: {

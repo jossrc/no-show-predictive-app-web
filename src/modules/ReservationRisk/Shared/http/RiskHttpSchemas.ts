@@ -20,7 +20,7 @@ const nullableLevel = {
   enum: ['LOW', 'MEDIUM', 'HIGH', null],
   examples: [null],
   description:
-    'Riesgo OPERATIVO: permanece null porque no existe una política científica/comercial aprobada. No confundir con experimentalRisk.level.',
+    'Riesgo OPERATIVO: null mientras riskPolicyStatus no sea approved. No confundir con experimentalRisk.level.',
 } as const;
 
 /** Banda EXPERIMENTAL completa (política research v2 de Python), tal como se persistió. */
@@ -28,7 +28,7 @@ export const ExperimentalRiskSchema = {
   type: ['object', 'null'],
   additionalProperties: false,
   description:
-    'Banda relativa EXPERIMENTAL (terciles del score crudo, research_risk_v1_1). No es probabilidad de inasistencia ni riesgo operativo; operationalUseAllowed=false y approvedBy=null. null si el score se obtuvo sin política research. Ejemplo: respuesta real de Python v2 para la entrada sintética examples/prediction_compare.json (RF p=0.6976400433344135).',
+    'Banda relativa (terciles del score crudo, política research_risk_v1_1). No es probabilidad de inasistencia ni riesgo operativo; operationalUseAllowed=false y approvedBy=null. null si el score se obtuvo sin política de bandas. Ejemplo: respuesta real de Python v2 para la entrada sintética examples/prediction_compare.json (RF p=0.6976400433344135).',
   examples: [
     {
       level: 'HIGH',
@@ -135,13 +135,13 @@ export const ModelResultSchema = {
     scoringApiVersion: {
       type: 'string',
       enum: ['v1', 'v2'],
-      description: 'v2 = score con política research (banda experimental); v1 = sin banda.',
+      description: 'v2 = score con política de bandas (banda relativa); v1 = sin banda.',
     },
     probabilityNoShow: {
       type: 'number',
       minimum: 0,
       maximum: 1,
-      description: 'Score exploratorio del modelo independiente, persistido sin redondear.',
+      description: 'Score del modelo independiente, persistido sin redondear.',
     },
     percentageNoShow: {
       type: 'number',
@@ -253,7 +253,7 @@ export const RiskAssessmentBodySchema = {
     classificationUnavailable: {
       type: 'boolean',
       description:
-        'true solo si no hay clasificación operativa NI banda experimental. Ver los dos campos específicos.',
+        'true solo si no hay clasificación operativa NI banda relativa. Ver los dos campos específicos.',
     },
     operationalClassificationUnavailable: {
       type: 'boolean',
@@ -261,7 +261,7 @@ export const RiskAssessmentBodySchema = {
     },
     experimentalClassificationUnavailable: {
       type: 'boolean',
-      description: 'Ningún modelo trae banda experimental research v2 persistida.',
+      description: 'Ningún modelo trae banda relativa v2 persistida.',
     },
     classificationBasis: { type: ['string', 'null'], enum: ['RESEARCH_PROVISIONAL', null] },
     experimentalRiskNotice: { type: ['string', 'null'] },
@@ -305,13 +305,12 @@ export const ListItemSchema = {
         operationalClassificationUnavailable: { type: 'boolean' },
         experimentalClassificationUnavailable: {
           type: 'boolean',
-          description:
-            'El modelo elegido (modelKey) no tiene banda experimental para esta reserva.',
+          description: 'El modelo elegido (modelKey) no tiene banda relativa para esta reserva.',
         },
         experimentalRisk: {
           ...ExperimentalRiskSummarySchema,
           description:
-            'Banda EXPERIMENTAL del modelo elegido (modelKey) según su último score; null si no existe. No es riesgo operativo.',
+            'Banda relativa del modelo elegido (modelKey) según su último score; null si no existe. No es riesgo operativo.',
         },
         experimentalPolicyCurrent: {
           type: 'boolean',
