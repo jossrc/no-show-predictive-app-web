@@ -66,7 +66,7 @@ function resolveApiConfig(env: EnvironmentVariables): PredictiveApiConfig {
     // La compuerta provisional no es un mecanismo de autenticación autorizado para producción.
     throw new Error(
       `Rutas de negocio rechazadas en production (${AUTH_LIMITATION_CODE}). ` +
-        'Use PREDICTIVE_API_ENABLED=false hasta implementar HU-21/HU-22.',
+        'Use PREDICTIVE_API_ENABLED=false hasta habilitar la autenticación de usuarios.',
     );
   }
 

@@ -1,3 +1,4 @@
+import { RELATIVE_BAND_LABELS } from '../../../../shared/predictive/PredictiveStatusMessages.js';
 import { toLimaParts } from '../../../../shared/time/LimaTime.js';
 import type { PriorityClient } from '../query/PriorityClientQuery.js';
 import { RETENTION_STATUS_LABELS } from '../rules/RetentionStatus.js';
@@ -39,12 +40,12 @@ export const PRIORITY_CLIENT_CSV_HEADERS = [
   'Versión del modelo',
   'Probabilidad estimada de inasistencia',
   'Porcentaje estimado de inasistencia',
-  'Banda relativa de riesgo (experimental)',
+  'Banda relativa de riesgo',
   'Estado de gestión de retención',
   'Fecha y hora de contacto (America/Lima)',
   'ID de ejecución de predicción',
   'Fecha de estimación (UTC)',
-  'Política experimental',
+  'Política de bandas',
   'Origen de la reserva',
 ] as const;
 
@@ -60,7 +61,7 @@ export function priorityClientCsvRow(item: PriorityClient): Array<string | numbe
     score.modelVersion,
     score.probabilityNoShow,
     (score.probabilityNoShow * 100).toFixed(2),
-    experimentalRisk.label,
+    RELATIVE_BAND_LABELS[experimentalRisk.level],
     RETENTION_STATUS_LABELS[item.retentionStatus],
     contact ? limaDateTime(contact.contactedAt) : null,
     score.predictionRunId,

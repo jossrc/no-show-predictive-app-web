@@ -1,3 +1,4 @@
+import { RELATIVE_BAND_INELIGIBILITY_MESSAGES } from '../../../../shared/predictive/PredictiveStatusMessages.js';
 import type { Reservation } from '../../../Reservations/Shared/models/Reservation.js';
 import type { ReservationScoreSummary } from '../../../Reservations/Shared/models/ReservationScoreSummary.js';
 import { isWithinRetentionWindow, type RetentionWindow } from './RetentionWindow.js';
@@ -18,9 +19,7 @@ export const RETENTION_INELIGIBILITY_MESSAGES = {
   NOT_SCORED: 'La reserva no tiene una estimación persistida del modelo elegido',
   PREDICTION_NOT_LATEST:
     'La predicción indicada no es la última del modelo para esta reserva; vuelva a consultar',
-  EXPERIMENTAL_BAND_UNAVAILABLE: 'La estimación no tiene banda experimental research v2',
-  PREDICTION_NOT_HIGH: 'La banda experimental de la estimación no es Alta',
-  RESEARCH_POLICY_NOT_CURRENT: 'La estimación usa una política research que ya no es la vigente',
+  ...RELATIVE_BAND_INELIGIBILITY_MESSAGES,
 } as const;
 
 export type RetentionIneligibilityCode = keyof typeof RETENTION_INELIGIBILITY_MESSAGES;

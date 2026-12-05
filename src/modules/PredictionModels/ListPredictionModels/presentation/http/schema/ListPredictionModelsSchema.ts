@@ -32,11 +32,11 @@ export const ListPredictionModelsSchema = {
   tags: ['Prediction Models'],
   summary: 'Consultar catálogo de modelos',
   description:
-    'Expone la identidad pública de Random Forest y XGBoost como modelos independientes. No existe ensemble ni ganador automático. validationStatus=EXPLORATORY_NOT_VALIDATED, calibrationStatus=not_operationally_validated y operationalUseAllowed=false. La política de riesgo OPERATIVA está pendiente de validación científica (riskPolicyStatus); experimentalRiskPolicy resume la política research v2 (bandas exploratorias por modelo), cuyo detalle está en GET /api/v1/ml/research-risk-policy.',
+    'Expone la identidad pública de Random Forest y XGBoost como modelos independientes. No existe ensemble ni ganador automático. validationStatus=EXPLORATORY_NOT_VALIDATED, calibrationStatus=not_operationally_validated y operationalUseAllowed=false. El estado de la política de riesgo OPERATIVA se informa en riskPolicyStatus; experimentalRiskPolicy resume la política de bandas v2 (bandas relativas por modelo), cuyo detalle está en GET /api/v1/ml/research-risk-policy.',
   security: [{ InternalApiKey: [] }],
   response: {
     200: {
-      description: 'Identidad pública y estado experimental de los modelos independientes.',
+      description: 'Identidad pública y estado de validación de los modelos independientes.',
       type: 'object',
       additionalProperties: false,
       required: ['data', 'requestId'],

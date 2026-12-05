@@ -5,7 +5,7 @@ import {
   toReservationBody,
   toScoreSummaryBody,
 } from '../../../../../Reservations/Shared/http/ReservationHttpMapper.js';
-import { EXPERIMENTAL_RISK_NOTICE } from '../../../../Shared/http/RiskAssessmentHttpMapper.js';
+import { RELATIVE_BAND_NOTICE } from '../../../../../../shared/predictive/PredictiveStatusMessages.js';
 import type { ListReservationRisks } from '../../../application/ListReservationRisks.js';
 import type { ListReservationRisksRequest } from '../request/ListReservationRisksQuery.js';
 import type { ListReservationRisksResponse } from '../response/ListReservationRisksResponse.js';
@@ -72,7 +72,7 @@ export class ListReservationRisksHandler {
             status: 'RESEARCH_PROVISIONAL',
             classificationBasis: 'RESEARCH_PROVISIONAL',
             operationalUseAllowed: false,
-            notice: EXPERIMENTAL_RISK_NOTICE,
+            notice: RELATIVE_BAND_NOTICE,
           }
         : null,
       sourceStatus: result.sourceStatus,

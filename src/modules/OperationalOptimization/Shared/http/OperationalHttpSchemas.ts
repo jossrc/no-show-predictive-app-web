@@ -33,7 +33,7 @@ const authorshipProperties = {
     type: 'string',
     enum: ['INTERNAL_SERVICE'],
     description:
-      'Autoría técnica: la compuerta x-api-key identifica un servicio interno, no a la persona (login HU-21/HU-22 pendiente).',
+      'Autoría técnica: la compuerta x-api-key identifica un servicio interno, no a la persona usuaria.',
   },
   actorUserId: { type: 'null', description: 'Siempre null hasta implementar login/RBAC.' },
 } as const;
@@ -79,8 +79,7 @@ export const OverbookingAuthorizationSchema = {
     riskBandAtAuthorization: {
       type: 'string',
       enum: ['HIGH'],
-      description:
-        'Banda EXPERIMENTAL (research v2) del modelo elegido al autorizar; no es riesgo operativo.',
+      description: 'Banda relativa (v2) del modelo elegido al autorizar; no es riesgo operativo.',
     },
     probabilityNoShowAtAuthorization: { type: 'number', minimum: 0, maximum: 1 },
     researchPolicyHash: { type: 'string', examples: [SYNTHETIC_EXAMPLES.policyHash] },
@@ -164,7 +163,7 @@ export const ComparisonSchema = {
     threshold: {
       type: 'number',
       description:
-        'Umbral técnico PROVISIONAL (0.5) para contrastar un score continuo; no validado.',
+        'Umbral de referencia (0.5) para contrastar un score continuo con el resultado observado.',
     },
     predictedNoShow: { type: 'boolean' },
     observedNoShow: { type: 'boolean' },

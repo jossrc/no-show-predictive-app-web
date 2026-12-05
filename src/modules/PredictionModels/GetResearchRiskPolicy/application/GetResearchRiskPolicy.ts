@@ -1,5 +1,5 @@
 import { EXPERIMENTAL_RISK_LABELS } from '../../../../infrastructure/http/ml/MlResearchContractSchemas.js';
-import { EXPERIMENTAL_RISK_NOTICE } from '../../../ReservationRisk/Shared/http/RiskAssessmentHttpMapper.js';
+import { RELATIVE_BAND_NOTICE } from '../../../../shared/predictive/PredictiveStatusMessages.js';
 import type { RiskLevelPolicy } from '../../../ReservationRisk/Shared/policy/RiskLevelPolicy.js';
 import {
   resolveResearchPolicyState,
@@ -29,7 +29,7 @@ export class GetResearchRiskPolicy {
       validationStatus: 'EXPLORATORY_NOT_VALIDATED',
       operationalUseAllowed: false,
       labels: { ...EXPERIMENTAL_RISK_LABELS },
-      notice: EXPERIMENTAL_RISK_NOTICE,
+      notice: RELATIVE_BAND_NOTICE,
       policies: state.policies.map((policy) => ({
         modelKey: policy.model_key,
         modelVersion: policy.model_version,

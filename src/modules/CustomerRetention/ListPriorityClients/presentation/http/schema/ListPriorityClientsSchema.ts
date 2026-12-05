@@ -10,7 +10,7 @@ export const ListPriorityClientsSchema = {
   tags: ['Customer retention'],
   summary: 'Listar clientes prioritarios para retención',
   description:
-    'Reservas SCHEDULED con cita futura dentro de la ventana móvil de 72 h cuyo ÚLTIMO score persistido del modelo elegido tiene banda EXPERIMENTAL HIGH bajo la política research vigente (retention_priority_v1). Una fila por reserva: un cliente con varias citas próximas aparece una vez por cita. Incluye reservas de la fuente y reservas incorporadas por archivo. Solo lectura: no genera predicciones ni llama a Python. riskLevel operativo permanece null; la banda es exploratoria (operationalUseAllowed=false). Sin política research vigente: lista vacía con experimentalClassificationUnavailable=true. Paginación keyset con cursor opaco firmado (conservar filtros y orden).',
+    'Reservas SCHEDULED con cita futura dentro de la ventana móvil de 72 h cuyo ÚLTIMO score persistido del modelo elegido tiene banda relativa HIGH bajo la política de bandas vigente (retention_priority_v1). Una fila por reserva: un cliente con varias citas próximas aparece una vez por cita. Incluye reservas de la fuente y reservas incorporadas por archivo. Solo lectura: no genera predicciones ni llama a Python. riskLevel operativo permanece null; la banda es relativa (operationalUseAllowed=false). Sin política de bandas vigente: lista vacía con experimentalClassificationUnavailable=true. Paginación keyset con cursor opaco firmado (conservar filtros y orden).',
   security: [{ InternalApiKey: [] }],
   querystring: {
     type: 'object',

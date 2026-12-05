@@ -10,7 +10,7 @@ import {
 
 export const GetOverbookingAuthorizationSchema = {
   tags: ['Operational optimization'],
-  summary: 'HU-06 · Consultar estado y elegibilidad de sobreasignación',
+  summary: 'Consultar estado y elegibilidad de sobreasignación',
   description:
     'Lectura pura (sin escrituras ni inferencia). Devuelve el estado explícito de la marca (ENABLED/NOT_ENABLED; authorization=null si no existe) y la elegibilidad calculada por el backend (overbooking_eligibility_v1): el FE muestra el botón solo si eligibility.eligible=true y envía al POST el modelKey y predictionRunId de un candidato elegible.',
   security: [{ InternalApiKey: [] }],

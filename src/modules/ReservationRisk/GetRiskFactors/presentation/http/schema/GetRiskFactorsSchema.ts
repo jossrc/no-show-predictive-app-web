@@ -40,7 +40,7 @@ export const GetRiskFactorsSchema = {
   tags: ['Explanations'],
   summary: 'Consultar factores explicativos SHAP',
   description:
-    'Factores asociados localmente a la salida del modelo; no representan causalidad. Utiliza el snapshot original y no modifica el score persistido. Random Forest: outputSpace=probability, outputLink=identity y contribuciones en escala de probabilidad. XGBoost: outputSpace=log_odds, outputLink=sigmoid y contribuciones en log-odds, no puntos porcentuales. Sin snapshot válido devuelve 409 EXPLANATION_SNAPSHOT_UNAVAILABLE. SHAP usa el endpoint v1 de explicación (v2 no tiene explain) con exactamente el snapshot guardado; un fallo de SHAP no altera el score persistido. Las estimaciones siguen siendo exploratorias y sin nivel de riesgo operativo aprobado; persistedScore.experimentalRisk informa la banda exploratoria guardada.',
+    'Factores asociados localmente a la salida del modelo; no representan causalidad. Utiliza el snapshot original y no modifica el score persistido. Random Forest: outputSpace=probability, outputLink=identity y contribuciones en escala de probabilidad. XGBoost: outputSpace=log_odds, outputLink=sigmoid y contribuciones en log-odds, no puntos porcentuales. Sin snapshot válido devuelve 409 EXPLANATION_SNAPSHOT_UNAVAILABLE. SHAP usa el endpoint v1 de explicación (v2 no tiene explain) con exactamente el snapshot guardado; un fallo de SHAP no altera el score persistido. Las explicaciones no asignan un nivel de riesgo operativo; persistedScore.experimentalRisk informa la banda relativa guardada.',
   security: [{ InternalApiKey: [] }],
   params: ReservationIdParamsSchema,
   querystring: {
@@ -98,7 +98,7 @@ export const GetRiskFactorsSchema = {
             experimentalRisk: {
               ...ExperimentalRiskSummarySchema,
               description:
-                'Banda EXPERIMENTAL v2 del score persistido de este modelo; SHAP no la recalcula.',
+                'Banda relativa v2 del score persistido de este modelo; SHAP no la recalcula.',
             },
           }),
           explanation: strictObject({

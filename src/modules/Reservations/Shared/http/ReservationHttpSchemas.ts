@@ -84,13 +84,13 @@ export const ScoreSummarySchema = {
       type: 'number',
       minimum: 0,
       maximum: 1,
-      description: 'Probabilidad exploratoria original del modelo, persistida sin redondear.',
+      description: 'Probabilidad original del modelo, persistida sin redondear.',
     },
     percentageNoShow: {
       type: 'number',
       minimum: 0,
       maximum: 100,
-      description: 'probabilityNoShow * 100; estimación exploratoria sin validación operativa.',
+      description: 'probabilityNoShow * 100; estimación sin clasificación operativa.',
     },
     scoredAt: { type: 'string', format: 'date-time' },
     predictionRunId: { type: 'string' },
@@ -98,13 +98,12 @@ export const ScoreSummarySchema = {
       type: ['string', 'null'],
       enum: ['LOW', 'MEDIUM', 'HIGH', null],
       examples: [null],
-      description:
-        'Riesgo OPERATIVO: permanece null mientras la política científica de niveles esté pendiente de validación.',
+      description: 'Riesgo OPERATIVO: null mientras riskPolicyStatus no sea approved.',
     },
     experimentalRisk: {
       ...ExperimentalRiskSummarySchema,
       description:
-        'Banda relativa EXPERIMENTAL de Python v2 persistida con este score (RESEARCH_PROVISIONAL); null sin política research.',
+        'Banda relativa de Python v2 persistida con este score (RESEARCH_PROVISIONAL); null sin política de bandas.',
     },
   },
 } as const;

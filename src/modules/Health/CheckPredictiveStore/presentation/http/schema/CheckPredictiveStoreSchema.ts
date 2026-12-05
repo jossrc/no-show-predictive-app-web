@@ -38,7 +38,7 @@ export const CheckPredictiveStoreSchema = {
   tags: ['Health'],
   summary: 'Consultar el almacén predictivo PostgreSQL',
   description:
-    'Estado del almacén PostgreSQL PROPIO de la app (tablas ml.app_*, ADR-008) donde se persisten snapshots, runs y scores research v2 y los registros HU-06/07/08: driver=postgresql, versión de esquema, modo de datos ligado y si el rol runtime es restringido. Las tablas fuente raw_flow/analytics nunca se escriben (sourceDatabaseWritable=false). No expone credenciales, host, nombres de base ni datos.',
+    'Estado del almacén PostgreSQL PROPIO de la app (tablas ml.app_*, ADR-008) donde se persisten snapshots, runs y scores v2 y los registros de optimización operativa: driver=postgresql, versión de esquema, modo de datos ligado y si el rol runtime es restringido. Las tablas fuente raw_flow/analytics nunca se escriben (sourceDatabaseWritable=false). No expone credenciales, host, nombres de base ni datos.',
   security: [],
   response: {
     200: { ...body, description: 'Almacén disponible o no inicializado (status=disabled).' },
